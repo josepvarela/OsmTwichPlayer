@@ -46,7 +46,7 @@ La nueva versión abre directamente el inicio de sesión por QR y muestra el men
 
 ## Development
 
-The app is built in `index.html` (HTML + CSS + JavaScript, no frameworks). The serverless backend runs on Vercel (`/api/*`) and handles the Twitch token, session refresh (`/api/twitch-refresh`), and VOD comments proxy.
+The app is built in `index.html` (HTML + CSS + JavaScript, no frameworks). Twitch QR sign-in and user-session refresh use Twitch's public Device Code flow directly from the TV. The optional Vercel backend (`/api/*`) remains for app-token fallback, HLS fallback, and VOD comments proxy.
 
 ## License
 
