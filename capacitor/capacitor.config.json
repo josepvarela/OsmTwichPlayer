@@ -5,7 +5,6 @@
   "server": {
     "androidScheme": "https",
     "allowNavigation": [
-      "osmtwich.vercel.app",
       "id.twitch.tv",
       "www.twitch.tv",
       "player.twitch.tv",
