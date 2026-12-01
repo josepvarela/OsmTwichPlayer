@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - "index.html"
       - "docs/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
@@ -27,12 +28,45 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Sync main index to GitHub Pages
+        run: |
+          cp index.html docs/index.html
+          node <<'NODE'
+          const fs = require('fs');
+          const path = 'docs/index.html';
+          let html = fs.readFileSync(path, 'utf8');
+          const replacements = [
+            [/const APP_VERSION = "[^"]+";/, 'const APP_VERSION = "dev";'],
+            ["const backupRow=makeRow('backup','Copia de seguridad','Guarda una copia de seguridad de tus ajustes',openPanel),updateRow=makeRow('updates','Actualizaciones','Comprobar actualizaciones',checkUpdates);",
+             "const backupRow=makeRow('backup','Copia de seguridad','Guarda una copia de seguridad de tus ajustes',openPanel),updateRow=APP_VERSION==='dev'?null:makeRow('updates','Actualizaciones','Comprobar actualizaciones',checkUpdates);"],
+            ["feedback.parentNode.insertBefore(backupRow,feedback.nextSibling);feedback.parentNode.insertBefore(updateRow,backupRow.nextSibling)",
+             "feedback.parentNode.insertBefore(backupRow,feedback.nextSibling);if(updateRow)feedback.parentNode.insertBefore(updateRow,backupRow.nextSibling)"],
+            ["version.parentNode.insertBefore(backupRow,version);version.parentNode.insertBefore(updateRow,version)",
+             "version.parentNode.insertBefore(backupRow,version);if(updateRow)version.parentNode.insertBefore(updateRow,version)"],
+            ["else{box.appendChild(backupRow);box.appendChild(updateRow)}",
+             "else{box.appendChild(backupRow);if(updateRow)box.appendChild(updateRow)}"],
+            ["async function autoCheck(){try{if(checking||document.getElementById('osm-update-dialog'))return;",
+             "async function autoCheck(){try{if(APP_VERSION==='dev'||checking||document.getElementById('osm-update-dialog'))return;"]
+          ];
+          for (const [from, to] of replacements) {
+            const count = typeof from === 'string'
+              ? html.split(from).length - 1
+              : (html.match(from) || []).length;
+            if (count !== 1) throw new Error('Unexpected source index.html layout; refusing to publish web variant.');
+            html = typeof from === 'string' ? html.replace(from, to) : html.replace(from, to);
+          }
+          fs.writeFileSync(path, html);
+          NODE
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
