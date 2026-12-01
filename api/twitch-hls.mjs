@@ -1,6 +1,17 @@
 // Proxy mínimo para el playlist maestro de Twitch (usher.ttvnw.net no envía CORS).
 // Solo permite ese host; los segmentos de video NO pasan por aquí.
 export default async function handler(req, res) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  if (req.method === "OPTIONS") {
+    res.status(204).end();
+    return;
+  }
+  if (req.method !== "GET") {
+    res.status(405).send("method not allowed");
+    return;
+  }
   try {
     const raw = Array.isArray(req.query.u) ? req.query.u[0] : req.query.u;
     const u = new URL(String(raw || ""));
