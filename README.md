@@ -38,11 +38,9 @@ Open **OsmTwich** from the Samsung app list. No manual `.wgt` download needed fo
 1. Download the latest [**release `.wgt`](https://github.com/josepvarela/OsmTwichPlayer/releases)
 2. Apps2Samsung → **Custom WGT** (signs on install)
 
-## Actualizar OsmTwich
+## Update OsmTwich: 
 
-Si tienes una versión anterior instalada, descarga la versión más reciente desde [**GitHub Releases**](https://github.com/josepvarela/OsmTwichPlayer/releases) e instala el archivo `.wgt` con Apps2Samsung → **Custom WGT**. También puedes buscar OsmTwich en el catálogo de Apps2Samsung cuando la actualización esté disponible allí.
-
-La nueva versión abre directamente el inicio de sesión por QR y muestra el mensaje **«Inicia sesión para ver el contenido»** cuando no hay una sesión guardada.
+If you have an older version installed, download the latest version from [**GitHub Releases**](https://github.com/josepvarela/OsmTwichPlayer/releases) and install the `.wgt` file using Apps2Samsung → **Custom WGT**. You can also search for OsmTwich in the Apps2Samsung catalog when the update is available there.
 
 ## Development
 
