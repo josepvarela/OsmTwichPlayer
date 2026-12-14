@@ -35,7 +35,7 @@ Open **OsmTwich** from the Samsung app list. No manual `.wgt` download needed fo
 
 ### Manual `.wgt` (updates / offline)
 
-1. Download the latest [**release `.wgt`](https://github.com/josepvarela/OsmTwichPlayer/releases)
+1. Download the latest [**release**](https://github.com/josepvarela/OsmTwichPlayer/releases)
 2. Apps2Samsung → **Custom WGT** (signs on install)
 
 ## Update OsmTwich: 
