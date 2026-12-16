@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
 # Calcula la versión compartida por los releases de Android (APK) y Tizen (.wgt).
 #
-# La secuencia nueva se guarda en tags internos osmtwich-version-vX.Y.Z.
-# Así se ignoran por completo los tags históricos vX.Y.Z (incluido el antiguo
-# 2.11.x) y se mantiene la secuencia acordada:
-# 2.7.1 -> ... -> 2.7.9 -> 2.8.0 -> ...
+# La secuencia se guarda en tags internos osmtwich-version-vX.Y.Z para ignorar
+# tags históricos vX.Y.Z. La regla es:
+# 4.0.0 -> 4.1.0 -> ... -> 4.9.0 -> 5.0.0 -> 5.1.0 ...
 #
 # Ambos workflows comparten el mismo tag interno para un mismo commit.
 set -euo pipefail
 
-START="${VERSION_START:-2.7.1}"
+START="${VERSION_START:-4.0.0}"
 SEQUENCE_TAG_RE='^osmtwich-version-v[0-9]+\.[0-9]+\.[0-9]+$'
 HEAD_SHA="$(git rev-parse HEAD)"
 
@@ -24,17 +23,17 @@ else
     VERSION="$START"
   else
     IFS=. read -r MA MI PA <<< "$LAST"
-    if [ "$PA" -ge 9 ]; then
-      MI=$((MI + 1))
-      PA=0
+    if [ "$MI" -ge 9 ]; then
+      MA=$((MA + 1))
+      MI=0
     else
-      PA=$((PA + 1))
+      MI=$((MI + 1))
     fi
+    PA=0
     VERSION="$MA.$MI.$PA"
   fi
-  # VERSION_START también funciona como piso: si la secuencia va por debajo
-  # (p. ej. última 2.7.x y VERSION_START=3.0.0), la próxima versión salta a START.
-  # Una vez creado el tag de START, la secuencia sigue normal (3.0.1, 3.0.2 ...).
+
+  # VERSION_START actúa como piso para iniciar la nueva secuencia en 4.0.0.
   if [ "$(printf '%s\n%s\n' "$START" "$VERSION" | sort -V | tail -n1)" != "$VERSION" ]; then
     VERSION="$START"
   fi
