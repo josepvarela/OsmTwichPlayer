@@ -71,7 +71,7 @@ jobs:
           body: |
             Versión: ${{ env.APP_VERSION }}
 
-            ## Cambios
+            ## What's New
             ${{ github.event.head_commit.message }}
 
             Commit: ${{ github.sha }}
