@@ -69,7 +69,7 @@ jobs:
           fail_on_unmatched_files: true
           files: OsmTwich.wgt
           body: |
-            Versión: ${{ env.APP_VERSION }}
+            V: ${{ env.APP_VERSION }}
 
             ## What's New
             ${{ github.event.head_commit.message }}
