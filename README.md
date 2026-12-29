@@ -10,7 +10,7 @@ Unofficial Twitch client for Samsung Tizen TVs, Android TV, and web browsers. De
 
 | Player | Playback settings | Channel profile | Just Chatting category |
 |---|---|---|---|
-| <img src="screenshots/05-player.png" width="300" /> | <img src="screenshots/06-playback-settings.png" width="300" /> | <img src="screenshots/07-channel-profile.png" width="300" /> | <img src="screenshots/08-just-chatting-category.png" width="300" /> |
+| <img src="screenshots/05-player.png" width="300" /> | <img src="screenshots/06-playback-settings.png" width="300" /> | <img src="screenshots/07-channel-profile.png" width="300" /> | <img src="screenshots/08-category.png" width="300" /> |
 
 ## Features
 
