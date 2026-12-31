@@ -2477,7 +2477,7 @@ html body #game-screen#game-screen #game-screen-grid{background:transparent!impo
 /* VOD y clips: título sobre la miniatura, como antes, sin fondo */
 html body #results-screen#results-screen#results-screen :is(.tile-vod,.tile-clip)>.profile-card-title{background-image:none!important;text-shadow:0 1px 3px #000,0 0 6px #000}
 html body :is(.profile-card-title,.live-title){display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;white-space:normal!important;overflow-wrap:anywhere}
-html body .tile-stream .live-title{font-size:14px!important;font-weight:400!important;line-height:1.25!important;margin-bottom:6px;color:#fff}
+html body .tile-stream .live-title{font-size:14px!important;font-weight:400!important;line-height:1.25!important;margin-top:6px;margin-bottom:0;color:#fff}
 html body .tile-stream .overlay.has-live-title{padding-left:10px!important;padding-right:10px!important}
 .live-row{display:flex;align-items:center;gap:10px}
 .live-row>div{min-width:0;flex:1}
@@ -2496,8 +2496,8 @@ const overlay=name.parentNode,t=document.createElement("div");t.className="live-
 const avatar=tile.querySelector(":scope>.streamer-profile-avatar");
 if(avatar){
 const row=document.createElement("div"),text=document.createElement("div");row.className="live-row";
-text.append(...overlay.childNodes);row.append(avatar,text);overlay.append(t,row);overlay.classList.add("has-live-title");
-}else name.before(t);
+text.append(...overlay.childNodes);row.append(avatar,text);overlay.append(row,t);overlay.classList.add("has-live-title");
+}else overlay.append(t);
 requestAnimationFrame(()=>{if(!game||!tile.isConnected)return;const c=getComputedStyle(game);["font-size","font-family","font-weight","letter-spacing"].forEach(p=>t.style.setProperty(p,c.getPropertyValue(p),"important"))});
 }
 return tile;
@@ -2543,6 +2543,11 @@ buildVodTile=move(buildVodTile);buildClipTile=move(buildClipTile);
 </script>
 <style id="titulo-una-linea">
 html body .tile-stream .live-title{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0}
+</style>
+<style id="columnas-juegos">
+html body #main-screen#main-screen#main-screen #content#content#content .section-row[data-section-id=topGames] .tile-track{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body #main-screen#main-screen#main-screen #content#content#content .section-row[data-game-section="1"] .tile-track,
+html body #game-screen#game-screen#game-screen #game-screen-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 </style>
 </body>
 </html>
